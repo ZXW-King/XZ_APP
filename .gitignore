@@ -1,0 +1,16 @@
+node_modules/
+dist/
+client/dist/
+server/dist/
+shared/dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+.DS_Store
+.playwright-mcp/
+.superpowers/
