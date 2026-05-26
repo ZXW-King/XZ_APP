@@ -33,6 +33,9 @@ export const initialState: AppState = {
       priority: 'high',
       status: 'pending',
       notes: '确认请假流程，妈妈准备饮料和相机。',
+      reminderEnabled: true,
+      reminderMinutesBefore: 30,
+      reminderChannel: 'in-app',
       createdAt: now,
       updatedAt: now
     },
@@ -48,6 +51,9 @@ export const initialState: AppState = {
       priority: 'normal',
       status: 'active',
       notes: '与篮球赛时间冲突，需调整。',
+      reminderEnabled: false,
+      reminderMinutesBefore: 0,
+      reminderChannel: 'in-app',
       createdAt: now,
       updatedAt: now
     }

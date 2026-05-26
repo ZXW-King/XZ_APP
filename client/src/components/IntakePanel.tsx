@@ -22,6 +22,15 @@ export function IntakePanel({ members, referenceDate, providerStatus, onDraftRea
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<BlobPart[]>([]);
 
+  function normalizeDraft(draft: ParsePlanResponse['draft']): PlanDraft {
+    return {
+      ...draft,
+      reminderEnabled: false,
+      reminderMinutesBefore: 0,
+      reminderChannel: 'in-app'
+    };
+  }
+
   async function parseText(nextText = text) {
     if (!nextText.trim()) {
       setError('请输入要解析的事项描述。');
@@ -38,7 +47,7 @@ export function IntakePanel({ members, referenceDate, providerStatus, onDraftRea
       });
       setResult(response);
       setTranscript(nextText);
-      onDraftReady(response.draft);
+      onDraftReady(normalizeDraft(response.draft));
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : '智能解析失败，请改用手动输入。');
     } finally {

@@ -9,7 +9,24 @@ export function loadAppState(): { state: AppState; error: string | null } {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return { state: initialState, error: null };
-    return { state: JSON.parse(raw) as AppState, error: null };
+
+    const parsed = JSON.parse(raw) as AppState;
+    type LegacyPlan = Partial<AppState['plans'][number]>;
+    return {
+      state: {
+        ...parsed,
+        plans: parsed.plans.map((plan) => {
+          const legacyPlan = plan as LegacyPlan;
+          return {
+            ...plan,
+            reminderEnabled: legacyPlan.reminderEnabled ?? false,
+            reminderMinutesBefore: legacyPlan.reminderMinutesBefore ?? 0,
+            reminderChannel: legacyPlan.reminderChannel ?? 'in-app'
+          };
+        })
+      },
+      error: null
+    };
   } catch {
     return { state: initialState, error: '本地数据读取失败，已恢复为示例数据。' };
   }

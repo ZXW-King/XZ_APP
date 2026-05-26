@@ -1,7 +1,7 @@
-# Task Plan: XZ_APP Repository Migration, UI Redesign, and AI Voice Intake
+# Task Plan: Calendar Workspace Redesign and Reminder Features
 
 ## Goal
-Move the current XZ-APP project into a new Git-managed `XZ_APP` folder, improve the UI quality, and add an extensible AI plus speech-recognition intake workflow for automatically creating family plans from voice/text.
+Upgrade XZ_APP into a more polished dynamic family scheduling workspace with timetable-style day/week/month views, richer visual motion, waterfall-style activity display, reminders, and push the result to the configured remote repository.
 
 ## Current Phase
 Phase 5
@@ -9,54 +9,52 @@ Phase 5
 ## Phases
 
 ### Phase 1: Requirements & Discovery
-- [x] Capture user request
-- [x] Inspect current project files and runtime state
-- [x] Clarify repository target and AI integration boundary
-- [x] Document findings in `findings.md`
+- [x] Capture new user request
+- [x] Inspect Git status and remote
+- [x] Inspect current client components and style constraints
+- [x] Document findings
 - **Status:** complete
 
 ### Phase 2: Design Approval
-- [x] Propose 2-3 implementation approaches with tradeoffs
-- [x] Present the chosen design for approval
+- [x] Propose calendar/timetable UI approach
+- [x] Present design for approval
 - [x] Write approved spec under `docs/superpowers/specs`
 - **Status:** complete
 
 ### Phase 3: Implementation Planning
 - [x] Write implementation plan under `docs/superpowers/plans`
-- [x] Self-review plan for coverage
+- [x] Self-review plan
 - **Status:** complete
 
 ### Phase 4: Implementation
-- [x] Migrate project into `XZ_APP`
-- [x] Initialize valid Git repository and commit baseline
-- [x] Redesign UI
-- [x] Add AI provider and speech provider abstractions
-- [x] Add AI-assisted plan creation flow with manual fallback
-- [x] Test incrementally
+- [x] Add calendar view model helpers and tests
+- [x] Add day/week/month timetable views
+- [x] Add reminder fields and UI
+- [x] Add dynamic waterfall/activity display
+- [x] Polish motion and responsive layout
 - **Status:** complete
 
 ### Phase 5: Verification & Delivery
-- [x] Run tests and production build
-- [x] Browser-check desktop/mobile UI
-- [x] Confirm Git status and commits
-- [x] Deliver summary and local URL
-- **Status:** complete
+- [x] Run tests/build
+- [x] Browser verify desktop/mobile
+- [ ] Commit and push to origin
+- [ ] Deliver summary
+- **Status:** in_progress
 
 ## Key Questions
-1. Should `XZ_APP` be a normal working Git repository folder or a local bare remote plus working clone?
-2. Should the AI/voice feature call real provider APIs now, or provide configurable provider adapters with mock/manual fallback first?
-3. Which UI direction should the redesign follow for a family operations dashboard?
+1. Should the primary workspace default to week timetable, day agenda, or month calendar?
+2. How should reminders behave in this local-first app?
+3. How much animation is appropriate without hurting clarity?
 
 ## Decisions Made
 | Decision | Rationale |
 |----------|-----------|
-| Use a design gate before implementation | The request adds new behavior and visual redesign, so implementation needs approval before code changes. |
-| Use production-architecture option C for AI/voice | User selected backend proxy architecture so frontend does not expose provider keys and can support local/cloud ASR. |
+| Keep design approval gate | The user requested substantial visual and behavioral changes. |
 
 ## Errors Encountered
 | Error | Attempt | Resolution |
 |-------|---------|------------|
 
 ## Notes
-- Current project was previously built in `/home/zhang/workspaces/code/codexIDE`.
-- Existing `.git` in current project is an empty directory, not a valid repository.
+- Remote origin is configured: `git@github.com:ZXW-King/XZ_APP.git`.
+- Worktree was clean before this iteration.

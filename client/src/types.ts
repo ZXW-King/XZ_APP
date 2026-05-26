@@ -2,7 +2,11 @@ export type PlanStatus = 'draft' | 'pending' | 'active' | 'in_progress' | 'done'
 
 export type PlanPriority = 'low' | 'normal' | 'high';
 
-export type DateFilter = 'today' | 'week';
+export type CalendarView = 'day' | 'week' | 'month';
+
+export type ReminderMinutesBefore = 0 | 5 | 15 | 30 | 60 | 120;
+
+export type ReminderChannel = 'in-app' | 'browser';
 
 export interface FamilyMember {
   id: string;
@@ -33,6 +37,9 @@ export interface Plan {
   priority: PlanPriority;
   status: PlanStatus;
   notes: string;
+  reminderEnabled: boolean;
+  reminderMinutesBefore: ReminderMinutesBefore;
+  reminderChannel: ReminderChannel;
   createdAt: string;
   updatedAt: string;
 }

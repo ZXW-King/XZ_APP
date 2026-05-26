@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { FamilyMember, Plan, PlanPriority, PlanStatus } from '../types';
+import type { FamilyMember, Plan, PlanPriority, PlanStatus, ReminderChannel, ReminderMinutesBefore } from '../types';
 
 type PlanDraft = Omit<Plan, 'id' | 'createdAt' | 'updatedAt'>;
 
@@ -128,6 +128,46 @@ export function PlanForm({ draft, members, editingPlanId, onChange, onSave, onCl
           备注
           <textarea value={draft.notes} onChange={(event) => update('notes', event.target.value)} rows={3} />
         </label>
+
+        <fieldset>
+          <legend>提醒</legend>
+          <label>
+            <input
+              type="checkbox"
+              checked={draft.reminderEnabled}
+              onChange={(event) => update('reminderEnabled', event.target.checked)}
+            />
+            启用提醒
+          </label>
+          <div className="form-grid">
+            <label>
+              提前多久
+              <select
+                value={draft.reminderMinutesBefore}
+                onChange={(event) => update('reminderMinutesBefore', Number(event.target.value) as ReminderMinutesBefore)}
+                disabled={!draft.reminderEnabled}
+              >
+                <option value={0}>不提醒</option>
+                <option value={5}>5 分钟</option>
+                <option value={15}>15 分钟</option>
+                <option value={30}>30 分钟</option>
+                <option value={60}>60 分钟</option>
+                <option value={120}>120 分钟</option>
+              </select>
+            </label>
+            <label>
+              通知方式
+              <select
+                value={draft.reminderChannel}
+                onChange={(event) => update('reminderChannel', event.target.value as ReminderChannel)}
+                disabled={!draft.reminderEnabled}
+              >
+                <option value="in-app">仅应用内</option>
+                <option value="browser">浏览器通知</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
 
         <div className="form-actions">
           <button type="button" onClick={onClose}>取消</button>

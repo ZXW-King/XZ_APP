@@ -14,6 +14,9 @@ const basePlan: Plan = {
   priority: 'normal',
   status: 'active',
   notes: '',
+  reminderEnabled: false,
+  reminderMinutesBefore: 0,
+  reminderChannel: 'in-app',
   createdAt: '2026-05-26T00:00:00.000Z',
   updatedAt: '2026-05-26T00:00:00.000Z'
 };
